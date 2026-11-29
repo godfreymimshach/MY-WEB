@@ -235,17 +235,26 @@ if (!selectedVehicle) {
 }
 
         // Save booking to Supabase
-        const { error } = await supabase
-            .from('customer_bookings')
-            .insert({
-                user_id: user.id,
-                customer_name: customerName,
-                vehicle_type: vehicleType,
-                service_purpose: servicePurpose,
-                pickup_location: pickupLocation,
-                destination: destination,
-                booking_status: 'pending'
-            });
+       const selectedVehicleId =
+    document.getElementById('selectedVehicleId').value;
+
+if (!selectedVehicleId) {
+    alert('Please select a vehicle before booking.');
+    return;
+}
+
+const { error } = await supabase
+    .from('customer_bookings')
+    .insert({
+        user_id: user.id,
+        customer_name: customerName,
+        vehicle_type: vehicleType,
+        service_purpose: servicePurpose,
+        pickup_location: pickupLocation,
+        destination: destination,
+        booking_status: 'pending',
+        selected_driver_application_id: Number(selectedVehicleId)
+    });
 
         if (error)  {
             throw error;
