@@ -235,10 +235,8 @@ if (!selectedVehicle) {
 }
 
         // Save booking to Supabase
-       const selectedVehicleId =
-    document.getElementById('selectedVehicleId').value;
-
-if (!selectedVehicleId) {
+      const selectedVehicleIdValue = selectedVehicleId.value;
+if (!selectedVehicleIdValue) {
     alert('Please select a vehicle before booking.');
     return;
 }
@@ -253,7 +251,7 @@ const { error } = await supabase
         pickup_location: pickupLocation,
         destination: destination,
         booking_status: 'pending',
-        selected_driver_application_id: Number(selectedVehicleId)
+        selected_driver_application_id: Number(selectedVehicleIdValue)
     });
 
         if (error)  {
